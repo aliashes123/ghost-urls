@@ -1,0 +1,14 @@
+{
+  "name": "ghost-urls",
+  "version": "0.1.0",
+  "description": "Find the URLs ChatGPT, Perplexity, Gemini and Claude invent for your site, and write the redirects to fix them.",
+  "type": "module",
+  "bin": { "ghost-urls": "bin/ghost-urls.js" },
+  "main": "src/index.js",
+  "exports": { ".": "./src/index.js" },
+  "files": ["bin", "src", "skills", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test/*.test.js" },
+  "keywords": ["seo", "ai-search", "aeo", "geo", "chatgpt", "404", "redirects", "hallucination", "claude-code", "agent-skill"],
+  "license": "MIT"
+}
