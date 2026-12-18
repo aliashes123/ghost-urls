@@ -15,7 +15,7 @@ people to, works out which real page each one meant, and writes the redirect
 file for your host.
 
 ```
-$ npx -y github:aliashes123/ghost-urls access.log --sitemap https://tasknest.example/sitemap.xml
+$ npx ghost-urls access.log --sitemap https://tasknest.example/sitemap.xml
 
 AI assistants sent 432 visits to 32 URLs that don't exist on your site
 between 2026-11-15 and 2026-12-14. ChatGPT invented 23 of them.
@@ -56,8 +56,10 @@ merge the redirects into your project's config without touching existing ones.
 Needs Node 18 or newer.
 
 ```bash
-npx -y github:aliashes123/ghost-urls <logs or exports...> --sitemap <url or file> [options]
+npx ghost-urls <logs or exports...> --sitemap <url or file> [options]
 ```
+
+Or install it once with `npm install -g ghost-urls` and run `ghost-urls`.
 
 **What it reads** (mix freely; folders and `.gz` files are fine; `-` is stdin)
 
@@ -157,6 +159,12 @@ content changes.
 
 Issues and pull requests are welcome, especially new log formats and real-world
 examples of invented URLs that matched badly. Run the tests with `npm test`.
+
+## Resources
+
+- [Brandy](https://hibrandy.com): see where your brand appears, and where it gets left out, in ChatGPT, Gemini, Perplexity, Claude and Google AI answers.
+- [Free AI search tools](https://hibrandy.com/tools) from the same team.
+- [npm package](https://www.npmjs.com/package/ghost-urls)
 
 ## License
 
