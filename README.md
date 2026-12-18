@@ -15,7 +15,7 @@ people to, works out which real page each one meant, and writes the redirect
 file for your host.
 
 ```
-$ npx -y github:hibrandy/ghost-urls access.log --sitemap https://tasknest.example/sitemap.xml
+$ npx -y github:aliashes123/ghost-urls access.log --sitemap https://tasknest.example/sitemap.xml
 
 AI assistants sent 432 visits to 32 URLs that don't exist on your site
 between 2026-11-15 and 2026-12-14. ChatGPT invented 23 of them.
@@ -44,7 +44,7 @@ Free, open source (MIT), no account, no API key. Everything runs on your machine
 Works with Claude Code, Codex and other agents that read skills:
 
 ```bash
-npx skills add hibrandy/ghost-urls
+npx skills add aliashes123/ghost-urls
 ```
 
 Then ask your agent: *"Find the URLs AI assistants invent for our site and fix them."*
@@ -56,7 +56,7 @@ merge the redirects into your project's config without touching existing ones.
 Needs Node 18 or newer.
 
 ```bash
-npx -y github:hibrandy/ghost-urls <logs or exports...> --sitemap <url or file> [options]
+npx -y github:aliashes123/ghost-urls <logs or exports...> --sitemap <url or file> [options]
 ```
 
 **What it reads** (mix freely; folders and `.gz` files are fine; `-` is stdin)
@@ -130,7 +130,7 @@ const { content } = renderFormat('vercel', redirectsFrom(ghosts));
 ## Try the demo
 
 ```bash
-git clone https://github.com/hibrandy/ghost-urls && cd ghost-urls
+git clone https://github.com/aliashes123/ghost-urls && cd ghost-urls
 node bin/ghost-urls.js examples/demo/access.log --sitemap examples/demo/sitemap.xml --base https://tasknest.example
 ```
 

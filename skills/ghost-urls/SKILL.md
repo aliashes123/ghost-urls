@@ -29,7 +29,7 @@ its own routes, you can also list them from the router.
 ## 2. Run it
 
 ```bash
-npx -y github:hibrandy/ghost-urls <logs...> \
+npx -y github:aliashes123/ghost-urls <logs...> \
   --sitemap https://example.com/sitemap.xml \
   --base https://example.com \
   --out ghost-urls-report

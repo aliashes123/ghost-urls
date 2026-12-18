@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 
-const UA = 'ghost-urls (+https://github.com/hibrandy/ghost-urls)';
+const UA = 'ghost-urls (+https://github.com/aliashes123/ghost-urls)';
 
 async function readSource(src) {
   if (/^https?:\/\//i.test(src)) {

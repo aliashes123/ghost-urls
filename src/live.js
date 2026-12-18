@@ -1,7 +1,7 @@
 // Optional: ask the live site which paths really 404 and which redirect
 // targets really work. Only used with --check-live.
 
-const UA = 'ghost-urls (+https://github.com/hibrandy/ghost-urls)';
+const UA = 'ghost-urls (+https://github.com/aliashes123/ghost-urls)';
 
 export async function statusOf(url, { timeoutMs = 10000 } = {}) {
   const ctrl = new AbortController();

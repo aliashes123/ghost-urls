@@ -51,7 +51,7 @@ export function markdown(result, redirects, { site = '' } = {}) {
     lines.push(`## ${n(result.unknown.length)} AI-referred paths with unknown status`, '');
     lines.push('These came from AI assistants but the data had no status code and no sitemap to compare with. Re-run with `--sitemap` or `--check-live` to sort them.', '');
   }
-  lines.push('---', 'Made with [ghost-urls](https://github.com/hibrandy/ghost-urls), free and open source.');
+  lines.push('---', 'Made with [ghost-urls](https://github.com/aliashes123/ghost-urls), free and open source.');
   return lines.join('\n') + '\n';
 }
 
@@ -111,7 +111,7 @@ ${top
   .join('\n')}
 </tbody></table>
 ${ghosts.length > top.length ? `<p><small>…and ${n(ghosts.length - top.length)} more in ghost-urls.csv</small></p>` : ''}
-<footer>Made with <a href="https://github.com/hibrandy/ghost-urls">ghost-urls</a>, free and open source.</footer>
+<footer>Made with <a href="https://github.com/aliashes123/ghost-urls">ghost-urls</a>, free and open source.</footer>
 </main></body></html>
 `;
 }
