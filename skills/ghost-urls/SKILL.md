@@ -18,7 +18,7 @@ You need **request data** and **the list of real pages**.
 Request data, best first (ask the user which they have, and look in the repo):
 - Server access logs: `/var/log/nginx/access.log*`, `/var/log/apache2/access.log*`, or log files the user downloads. Rotated `.gz` files are fine.
 - CDN or hosting request logs exported as JSON or NDJSON (log push/drain exports).
-- An analytics export (CSV) of landing pages with a source/referrer column. Analytics tools usually lack status codes; then the sitemap decides what is missing, or use `--check-live`.
+- An analytics export (CSV) of landing pages with a source/referrer column. Analytics tools usually lack status codes; then the sitemap decides what is missing, or use `--check-live` (with the user's OK).
 
 At least 2-4 weeks of data gives a useful picture.
 
@@ -28,22 +28,30 @@ its own routes, you can also list them from the router.
 
 ## 2. Run it
 
+The tool ships with this skill as one file, `scripts/ghost-urls.mjs` (no
+dependencies, nothing to install). Run it with Node 18+ from the skill's folder:
+
 ```bash
-npx -y ghost-urls <logs...> \
-  --sitemap https://example.com/sitemap.xml \
+node <skill folder>/scripts/ghost-urls.mjs <logs...> \
+  --sitemap ./sitemap.xml \
   --base https://example.com \
   --out ghost-urls-report
 ```
 
-Useful options:
-- `--check-live`: ask the live site for the status of AI-referred paths with no status code, and confirm each suggested target returns 200.
+It works offline on local files. Two options make web requests to the user's
+own site, so ask the user before using them:
+- `--sitemap https://example.com/sitemap.xml` (a URL instead of a file) downloads the sitemap. Without `--sitemap`, `--base` also tries `<base>/sitemap.xml`.
+- `--check-live`: asks the live site for the status of AI-referred paths with no status code, and confirms each suggested target returns 200.
+
+Other options:
 - `--assume-404`: the input is already a "page not found" report.
 - `--format vercel` (or `netlify`, `cloudflare-pages`, `cloudflare-bulk`, `nextjs`, `nginx`, `apache`, `all`).
 - `--fallback`: send unmatched URLs to their nearest existing parent folder.
 - `--json`: machine-readable result on stdout.
 
 The run prints a one-line headline and writes `report.html`, `report.md`,
-`ghost-urls.csv` and `redirects/<format>/...`.
+`ghost-urls.csv` and `redirects/<format>/...` into the `--out` folder. It
+does not change any other file; applying redirects is step 4.
 
 ## 3. Review before you apply
 

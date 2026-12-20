@@ -1,7 +1,7 @@
 {
   "name": "ghost-urls",
   "displayName": "Ghost URLs",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Find the URLs ChatGPT, Perplexity, Gemini and Claude invent for your site, and write the redirects to fix them.",
   "author": {
     "name": "Brandy",
