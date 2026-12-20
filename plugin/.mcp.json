@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ghost-urls": {
+      "type": "http",
+      "url": "https://ghost-urls.hibrandy.com/mcp"
+    }
+  }
+}

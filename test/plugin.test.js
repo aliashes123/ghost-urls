@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, mkdtempSync } from 'node:fs';
+import { readFileSync, mkdtempSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -19,14 +19,15 @@ test('bundled skill script gives the same result as the CLI', () => {
   assert.ok(b.stats.ghostUrls > 0);
 });
 
-test('plugin copy of the skill matches skills/', () => {
-  for (const f of ['SKILL.md', 'scripts/ghost-urls.mjs']) {
-    assert.equal(readFileSync(join(root, 'plugin/skills/ghost-urls', f), 'utf8'),
-      readFileSync(join(root, 'skills/ghost-urls', f), 'utf8'), f);
-  }
+test('plugin folder holds only reviewable file types and uses the hosted server', () => {
+  const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]);
+  for (const f of walk(join(root, 'plugin'))) assert.match(f, /\.(md|json|png)$/, f);
+  const mcp = JSON.parse(readFileSync(join(root, 'plugin/.mcp.json'), 'utf8'));
+  assert.equal(mcp.mcpServers['ghost-urls'].url, 'https://ghost-urls.hibrandy.com/mcp');
 });
 
-test('skill does not download or run packages', () => {
-  const s = readFileSync(join(root, 'skills/ghost-urls/SKILL.md'), 'utf8');
-  assert.doesNotMatch(s, /npx|npm i|curl |wget /);
+test('skills do not download or run packages', () => {
+  for (const f of ['skills/ghost-urls/SKILL.md', 'plugin/skills/ghost-urls/SKILL.md']) {
+    assert.doesNotMatch(readFileSync(join(root, f), 'utf8'), /npx|npm i|curl |wget /, f);
+  }
 });

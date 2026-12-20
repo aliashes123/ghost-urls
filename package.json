@@ -22,7 +22,7 @@
   },
   "scripts": {
     "test": "node --test test/*.test.js",
-    "build:plugin": "npx -y esbuild@0.24.0 bin/ghost-urls.js --bundle --platform=node --format=esm --target=node18 --legal-comments=none --banner:js=\"// Ghost URLs (MIT, Brandilite LLC). https://github.com/aliashes123/ghost-urls\" --outfile=skills/ghost-urls/scripts/ghost-urls.mjs && cp skills/ghost-urls/scripts/ghost-urls.mjs plugin/skills/ghost-urls/scripts/ && cp skills/ghost-urls/SKILL.md plugin/skills/ghost-urls/SKILL.md"
+    "build:plugin": "npx -y esbuild@0.24.0 bin/ghost-urls.js --bundle --platform=node --format=esm --target=node18 --legal-comments=none --banner:js=\"// Ghost URLs (MIT, Brandilite LLC). https://github.com/aliashes123/ghost-urls\" --outfile=skills/ghost-urls/scripts/ghost-urls.mjs"
   },
   "keywords": [
     "seo",
