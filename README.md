@@ -140,8 +140,15 @@ The demo is one month of made-up logs for a made-up app.
 
 ## Privacy
 
-Nothing leaves your machine. The only network requests are the ones you ask
-for: fetching your sitemap, and `--check-live` requests to your own site.
+**CLI and standalone skill:** they run on your machine, and your logs stay
+there. The only network requests are the ones you ask for: fetching your
+sitemap, and `--check-live` requests to your own site.
+
+**Claude plugin and ChatGPT app:** these use the hosted Ghost URLs server at
+`https://ghost-urls.hibrandy.com/mcp`. The log lines or CSV you share (with
+visitor IP addresses removed first) and your sitemap URL are sent to that
+server. It reads them, fetches your sitemap, returns the result, and does not
+save them. Privacy policy: https://hibrandy.com/privacy
 
 ## FAQ
 

@@ -24,7 +24,11 @@ Ask the user for:
 
 ## 2. Run it
 
-Call the Ghost URLs `find_ghost_urls` tool (hosted by Ghost URLs; nothing you send is stored) with `log_text` (the pasted lines or CSV),
+Before the first call, tell the user that the lines they share and their
+sitemap URL are sent to the hosted Ghost URLs server (ghost-urls.hibrandy.com),
+which returns the result and does not save them.
+
+Call the `find_ghost_urls` tool with `log_text` (the pasted lines or CSV),
 `sitemap_url` or `pages`, and `format`. If the export is already a "page not
 found" report with no status codes, set `assume_missing: true`.
 
@@ -50,5 +54,6 @@ this month; 21 now have a redirect"). Give the redirect file in a code block,
 say where it goes for their host, list what still needs a decision, and
 suggest re-running monthly.
 
-For big log files, the free open-source CLI runs the same checks locally:
+For big log files, or to keep logs on the user's machine, the free
+open-source CLI runs the same checks without the hosted server:
 https://github.com/aliashes123/ghost-urls
