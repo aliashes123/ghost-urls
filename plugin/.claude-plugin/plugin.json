@@ -1,5 +1,6 @@
 {
   "name": "ghost-urls",
+  "displayName": "Ghost URLs",
   "version": "0.1.0",
   "description": "Find the URLs ChatGPT, Perplexity, Gemini and Claude invent for your site, and write the redirects to fix them.",
   "author": {
@@ -9,5 +10,16 @@
   "homepage": "https://github.com/aliashes123/ghost-urls",
   "repository": "https://github.com/aliashes123/ghost-urls",
   "license": "MIT",
-  "keywords": ["seo", "ai-search", "aeo", "geo", "404", "redirects", "chatgpt"]
+  "keywords": [
+    "seo",
+    "ai-search",
+    "aeo",
+    "geo",
+    "404",
+    "redirects",
+    "chatgpt"
+  ],
+  "documentationUrl": "https://github.com/aliashes123/ghost-urls#readme",
+  "supportUrl": "https://github.com/aliashes123/ghost-urls/issues",
+  "privacyPolicyUrl": "https://hibrandy.com/privacy"
 }
