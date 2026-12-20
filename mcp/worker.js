@@ -254,6 +254,8 @@ export default {
     const url = new URL(request.url);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
     if (url.pathname === '/' && request.method === 'GET') return new Response(HOME, { headers: { 'content-type': 'text/html; charset=utf-8' } });
+    // Public domain-verification token for the OpenAI plugin directory.
+    if (url.pathname === '/.well-known/openai-apps-challenge') return new Response('FP_ZdW_AtD5stqAfrKWEAlM5a5j0ooS7wAqN3otfAZw', { headers: { 'content-type': 'text/plain' } });
     if (url.pathname === '/health') return json({ ok: true, version: SERVER.version });
     if (url.pathname !== '/mcp') return new Response('Not found', { status: 404 });
     if (request.method === 'GET' || request.method === 'DELETE') return new Response('Method not allowed', { status: 405, headers: { allow: 'POST', ...CORS } });
